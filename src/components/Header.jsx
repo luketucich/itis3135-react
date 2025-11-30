@@ -43,6 +43,18 @@ function Header({ currentPage, setCurrentPage }) {
                   Contract
                 </a>
               </li>
+              <li>
+                <a
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setCurrentPage("student-introductions");
+                  }}
+                  className={currentPage === "student-introductions" ? "active" : ""}
+                >
+                  Student Introductions
+                </a>
+              </li>
             </ul>
           </nav>
         </div>

@@ -1161,7 +1161,7 @@ pre {
 }
 
 pre code {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Courier New", Courier, monospace;
   font-size: 0.9rem;
   line-height: 1.5;
   white-space: pre;
@@ -1211,5 +1211,291 @@ pre code {
     font-size: 0.75rem;
     padding: 0.4rem 0.8rem;
     min-width: 80px;
+  }
+}
+
+/* Student Introductions Page */
+.introductions-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--gap-lg);
+}
+
+.introductions-page h2 {
+  font-family: "Bungee", "Comfortaa", system-ui, Arial, sans-serif;
+  color: var(--title-color);
+  font-size: var(--text-lg);
+  text-align: center;
+  margin-bottom: var(--gap-lg);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  margin-bottom: var(--gap-lg);
+  align-items: center;
+}
+
+.search-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-input {
+  width: 100%;
+  padding: var(--pad-md);
+  background: var(--button);
+  color: var(--primary-text);
+  border: 0.07rem solid var(--border);
+  border-radius: 0.4rem;
+  font-family: "Comfortaa", sans-serif;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--title-color);
+}
+
+.view-controls {
+  display: flex;
+  gap: var(--gap-sm);
+  justify-content: center;
+}
+
+.view-controls button {
+  padding: var(--pad-sm) var(--pad-md);
+  background: var(--button);
+  color: var(--primary-text);
+  border: 0.07rem solid var(--border);
+  border-radius: 0.4rem;
+  font-family: "Comfortaa", sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 120px;
+}
+
+.view-controls button:hover {
+  background: var(--button-hover);
+  border-color: var(--title-color);
+}
+
+.view-controls button.active {
+  background: var(--title-color);
+  color: white;
+  border-color: var(--title-color);
+}
+
+.navigation-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  justify-content: center;
+}
+
+.navigation-controls button {
+  padding: var(--pad-sm) var(--pad-md);
+  background: var(--button);
+  color: var(--primary-text);
+  border: 0.07rem solid var(--border);
+  border-radius: 0.4rem;
+  font-family: "Comfortaa", sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 100px;
+}
+
+.navigation-controls button:hover {
+  background: var(--button-hover);
+  border-color: var(--title-color);
+}
+
+.counter {
+  font-size: 1rem;
+  color: var(--primary-text);
+  min-width: 80px;
+  text-align: center;
+}
+
+.students-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+}
+
+.student-card {
+  background: var(--button);
+  border: 0.07rem solid var(--border);
+  border-radius: 0.4rem;
+  padding: var(--pad-lg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.student-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.student-header {
+  border-bottom: 0.14rem solid var(--border);
+  padding-bottom: var(--pad-md);
+  margin-bottom: var(--gap-md);
+}
+
+.student-header h3 {
+  color: var(--title-color);
+  font-size: 1.5rem;
+  margin: 0 0 var(--gap-sm) 0;
+  font-family: "Bungee", "Comfortaa", system-ui, Arial, sans-serif;
+}
+
+.mascot {
+  color: var(--tagline-color);
+  font-size: 1.1rem;
+  margin: 0;
+  font-style: italic;
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+.info-section h4 {
+  color: var(--tagline-color);
+  font-size: 1.1rem;
+  margin: 0 0 var(--gap-sm) 0;
+  font-weight: 600;
+}
+
+.info-section p {
+  color: var(--primary-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.courses-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.courses-list li {
+  padding: var(--pad-sm) 0;
+  border-bottom: 0.07rem solid var(--border);
+  color: var(--primary-text);
+}
+
+.courses-list li:last-child {
+  border-bottom: none;
+}
+
+.courses-list strong {
+  color: var(--title-color);
+}
+
+.courses-list em {
+  color: var(--secondary-text);
+  font-size: 0.9rem;
+}
+
+.student-quote {
+  border-left: 0.3rem solid var(--title-color);
+  padding-left: var(--gap-md);
+  margin: var(--gap-sm) 0;
+  font-style: italic;
+  background: var(--bg);
+  padding: var(--pad-md);
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+
+.student-quote p {
+  color: var(--primary-text);
+  margin-bottom: var(--gap-sm);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.student-quote cite {
+  display: block;
+  font-style: normal;
+  color: var(--tagline-color);
+  font-size: 0.9rem;
+  margin-top: var(--gap-sm);
+}
+
+.no-results {
+  text-align: center;
+  color: var(--secondary-text);
+  font-size: 1.1rem;
+  padding: var(--gap-lg);
+}
+
+@media (max-width: 720px) {
+  .introductions-page {
+    padding: var(--pad-md);
+  }
+
+  .student-card {
+    padding: var(--pad-md);
+  }
+
+  .student-header h3 {
+    font-size: 1.3rem;
+  }
+
+  .navigation-controls {
+    flex-wrap: wrap;
+  }
+
+  .navigation-controls button {
+    min-width: 80px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .introductions-page {
+    padding: var(--pad-sm);
+  }
+
+  .introductions-page h2 {
+    font-size: 1.5rem;
+  }
+
+  .student-card {
+    padding: var(--pad-sm);
+  }
+
+  .student-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .mascot {
+    font-size: 1rem;
+  }
+
+  .info-section h4 {
+    font-size: 1rem;
+  }
+
+  .view-controls {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .view-controls button {
+    width: 100%;
+  }
+
+  .navigation-controls button {
+    font-size: 0.8rem;
+    padding: var(--pad-sm);
   }
 }

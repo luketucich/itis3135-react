@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import Contract from "./pages/Contract";
 import Home from "./pages/Home";
 import Introduction from "./pages/Introduction";
+import StudentIntroductions from "./pages/StudentIntroductions";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
@@ -16,6 +17,8 @@ function App() {
         return <Introduction />;
       case "contract":
         return <Contract />;
+      case "student-introductions":
+        return <StudentIntroductions />;
       default:
         return <Home />;
     }
