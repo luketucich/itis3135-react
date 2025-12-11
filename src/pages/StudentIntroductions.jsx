@@ -8,6 +8,27 @@ function StudentIntroductions() {
   const [viewMode, setViewMode] = useState("all"); // "all" or "single"
   const [searchTerm, setSearchTerm] = useState("");
 
+  // Field visibility filters
+  const [visibleFields, setVisibleFields] = useState({
+    name: true,
+    mascot: true,
+    image: true,
+    personalStatement: true,
+    backgrounds: true,
+    classes: true,
+    extraInfo: true,
+    computerFunFact: true,
+    quote: true,
+    links: true,
+  });
+
+  const toggleField = (field) => {
+    setVisibleFields((prev) => ({
+      ...prev,
+      [field]: !prev[field],
+    }));
+  };
+
   useEffect(() => {
     setStudents(studentsData);
     setFilteredStudents(studentsData);
@@ -42,48 +63,75 @@ function StudentIntroductions() {
   const StudentCard = ({ student }) => (
     <div className="student-card">
       <div className="student-header">
-        <h3>
-          {student.name.first} {student.name.last}
-        </h3>
-        <p className="mascot">{student.mascot}</p>
+        {visibleFields.name && (
+          <h3>
+            {student.name.first} {student.name.last}
+          </h3>
+        )}
+        {visibleFields.mascot && <p className="mascot">{student.mascot}</p>}
       </div>
 
       <div className="student-info">
-        <div className="info-section">
-          <h4>Personal Background</h4>
-          <p>{student.backgrounds.personal}</p>
-        </div>
+        {visibleFields.image && student.media && student.media.hasImage && (
+          <div className="info-section">
+            <img
+              src={student.media.src}
+              alt={student.media.caption || "Student photo"}
+              className="student-image"
+            />
+          </div>
+        )}
 
-        <div className="info-section">
-          <h4>Professional Background</h4>
-          <p>{student.backgrounds.professional}</p>
-        </div>
-
-        <div className="info-section">
-          <h4>Academic Background</h4>
-          <p>{student.backgrounds.academic}</p>
-        </div>
-
-        <div className="info-section">
-          <h4>Subject Experience</h4>
-          <p>{student.backgrounds.subject}</p>
-        </div>
-
-        <div className="info-section">
-          <h4>Platform</h4>
-          <p>
-            {student.platform.device} - {student.platform.os}
-          </p>
-        </div>
-
-        {student.personalStatement && (
+        {visibleFields.personalStatement && student.personalStatement && (
           <div className="info-section">
             <h4>Personal Statement</h4>
             <p>{student.personalStatement}</p>
           </div>
         )}
 
-        {student.quote && student.quote.text && (
+        {visibleFields.backgrounds && (
+          <>
+            <div className="info-section">
+              <h4>Personal Background</h4>
+              <p>{student.backgrounds.personal}</p>
+            </div>
+
+            <div className="info-section">
+              <h4>Professional Background</h4>
+              <p>{student.backgrounds.professional}</p>
+            </div>
+
+            <div className="info-section">
+              <h4>Academic Background</h4>
+              <p>{student.backgrounds.academic}</p>
+            </div>
+
+            <div className="info-section">
+              <h4>Subject Experience</h4>
+              <p>{student.backgrounds.subject}</p>
+            </div>
+          </>
+        )}
+
+        {visibleFields.computerFunFact && (
+          <>
+            <div className="info-section">
+              <h4>Platform</h4>
+              <p>
+                {student.platform.device} - {student.platform.os}
+              </p>
+            </div>
+
+            {student.funFact && (
+              <div className="info-section">
+                <h4>Fun Fact</h4>
+                <p>{student.funFact}</p>
+              </div>
+            )}
+          </>
+        )}
+
+        {visibleFields.quote && student.quote && student.quote.text && (
           <div className="info-section">
             <h4>Favorite Quote</h4>
             <blockquote className="student-quote">
@@ -93,21 +141,14 @@ function StudentIntroductions() {
           </div>
         )}
 
-        {student.funFact && (
-          <div className="info-section">
-            <h4>Fun Fact</h4>
-            <p>{student.funFact}</p>
-          </div>
-        )}
-
-        {student.additional && (
+        {visibleFields.extraInfo && student.additional && (
           <div className="info-section">
             <h4>Additional Info</h4>
             <p>{student.additional}</p>
           </div>
         )}
 
-        {student.courses && student.courses.length > 0 && (
+        {visibleFields.classes && student.courses && student.courses.length > 0 && (
           <div className="info-section">
             <h4>Courses</h4>
             <ul className="courses-list">
@@ -121,6 +162,56 @@ function StudentIntroductions() {
                   <em>{course.reason}</em>
                 </li>
               ))}
+            </ul>
+          </div>
+        )}
+
+        {visibleFields.links && student.links && (
+          <div className="info-section">
+            <h4>Links</h4>
+            <ul className="links-list">
+              {student.links.charlotte && (
+                <li>
+                  <a href={student.links.charlotte} target="_blank" rel="noopener noreferrer">
+                    CLT Web Page
+                  </a>
+                </li>
+              )}
+              {student.links.github && (
+                <li>
+                  <a href={student.links.github} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                </li>
+              )}
+              {student.links.githubio && (
+                <li>
+                  <a href={student.links.githubio} target="_blank" rel="noopener noreferrer">
+                    GitHub.io
+                  </a>
+                </li>
+              )}
+              {student.links.freecodecamp && (
+                <li>
+                  <a href={student.links.freecodecamp} target="_blank" rel="noopener noreferrer">
+                    freeCodeCamp
+                  </a>
+                </li>
+              )}
+              {student.links.codecademy && (
+                <li>
+                  <a href={student.links.codecademy} target="_blank" rel="noopener noreferrer">
+                    Codecademy
+                  </a>
+                </li>
+              )}
+              {student.links.linkedin && (
+                <li>
+                  <a href={student.links.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         )}
@@ -167,6 +258,92 @@ function StudentIntroductions() {
             <button onClick={handleNext}>Next &rarr;</button>
           </div>
         )}
+      </div>
+
+      <div className="filters-section">
+        <h3>Show/Hide Fields</h3>
+        <div className="filters-grid">
+          <label>
+            <input
+              type="checkbox"
+              checked={visibleFields.name}
+              onChange={() => toggleField("name")}
+            />
+            Name
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={visibleFields.mascot}
+              onChange={() => toggleField("mascot")}
+            />
+            Mascot
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={visibleFields.image}
+              onChange={() => toggleField("image")}
+            />
+            Image
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={visibleFields.personalStatement}
+              onChange={() => toggleField("personalStatement")}
+            />
+            Personal Statement
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={visibleFields.backgrounds}
+              onChange={() => toggleField("backgrounds")}
+            />
+            Backgrounds
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={visibleFields.classes}
+              onChange={() => toggleField("classes")}
+            />
+            Classes
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={visibleFields.extraInfo}
+              onChange={() => toggleField("extraInfo")}
+            />
+            Extra Information
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={visibleFields.computerFunFact}
+              onChange={() => toggleField("computerFunFact")}
+            />
+            Computer, Fun Fact, etc.
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={visibleFields.quote}
+              onChange={() => toggleField("quote")}
+            />
+            Quote
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={visibleFields.links}
+              onChange={() => toggleField("links")}
+            />
+            Links (CLT Web, GitHub, etc.)
+          </label>
+        </div>
       </div>
 
       <div className="students-container">

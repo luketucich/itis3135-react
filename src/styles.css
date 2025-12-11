@@ -1229,6 +1229,87 @@ pre code {
   margin-bottom: var(--gap-lg);
 }
 
+.filters-section {
+  background: var(--button);
+  border: 0.07rem solid var(--border);
+  border-radius: 0.4rem;
+  padding: var(--pad-lg);
+  margin-bottom: var(--gap-lg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.filters-section h3 {
+  color: var(--title-color);
+  font-size: 1.2rem;
+  margin: 0 0 var(--gap-md) 0;
+  text-align: center;
+  font-family: "Bungee", "Comfortaa", system-ui, Arial, sans-serif;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--gap-sm);
+}
+
+.filters-grid label {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--pad-sm);
+  background: var(--bg);
+  border: 0.07rem solid var(--border);
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin: 0;
+}
+
+.filters-grid label:hover {
+  background: var(--button-hover);
+  border-color: var(--title-color);
+}
+
+.filters-grid input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  cursor: pointer;
+  margin: 0;
+}
+
+.student-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+  border: 0.07rem solid var(--border);
+}
+
+.links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.links-list li {
+  padding: var(--pad-sm) 0;
+  border-bottom: 0.07rem solid var(--border);
+}
+
+.links-list li:last-child {
+  border-bottom: none;
+}
+
+.links-list a {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.links-list a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
 .controls {
   display: flex;
   flex-direction: column;
@@ -1458,6 +1539,10 @@ pre code {
     min-width: 80px;
     font-size: 0.85rem;
   }
+
+  .filters-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
 }
 
 @media (max-width: 480px) {
@@ -1497,5 +1582,17 @@ pre code {
   .navigation-controls button {
     font-size: 0.8rem;
     padding: var(--pad-sm);
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-section {
+    padding: var(--pad-md);
+  }
+
+  .filters-section h3 {
+    font-size: 1rem;
   }
 }
